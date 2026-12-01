@@ -1,4 +1,4 @@
-FROM golang:1.27.1-alpine3.24 AS gobuild
+FROM golang:1.27.4-alpine3.24 AS gobuild
 ADD Go/ /go/src/Backup-Tool/
 WORKDIR /go/src/Backup-Tool/
 RUN go mod tidy && go mod vendor
