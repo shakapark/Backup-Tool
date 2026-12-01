@@ -25,7 +25,7 @@ github.com/aws/aws-sdk-go-v2/internal/timeouts
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream
 github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream/eventstreamapi
-# github.com/aws/aws-sdk-go-v2/credentials v1.20.5
+# github.com/aws/aws-sdk-go-v2/credentials v1.21.5
 ## explicit; go 1.24
 github.com/aws/aws-sdk-go-v2/credentials
 # github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.14
