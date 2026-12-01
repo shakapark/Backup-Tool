@@ -4,7 +4,7 @@ WORKDIR /go/src/Backup-Tool/
 RUN go mod tidy && go mod vendor
 RUN CGO_ENABLED=0 go build -o backup-tool cmd/FileSystemBackup/main.go
 
-FROM alpine:3.24.2
+FROM alpine:3.24.4
 
 # ENV ACTION="BACKUP|RESTORE"
 
