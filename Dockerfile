@@ -4,7 +4,7 @@ WORKDIR /go/src/Backup-Tool/
 RUN go mod tidy && go mod vendor
 RUN CGO_ENABLED=0 go build -o backup-tool cmd/FileSystemBackup/main.go
 
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 
 # ENV ACTION="BACKUP|RESTORE"
 
@@ -82,9 +82,9 @@ RUN apk --update --no-cache add aws-cli \
                         mandoc \
                         man-pages \
                         mariadb-client \
+                        postgresql19-client \
                         postgresql18-client \
                         postgresql17-client \
-                        postgresql16-client \
                         # python3 \
                         # py3-pip \
                         openssl
