@@ -165,11 +165,11 @@ function backupPostgresToBucket() {
 
   if [ "$ENCRYPTION_ENABLE" = "true" ]; then
     PGPASSWORD=$POSTGRES_PASSWD pg_dump -h $POSTGRES_HOST -p $POSTGRES_PORT -U $POSTGRES_USER \
-      -d $POSTGRES_DATABASE $FILTER_TABLE $EXCLUDE_TABLE $COMPRESSION 2> dump_error.log | $ENCRYPTION | \
+      -d $POSTGRES_DATABASE $FILTER_TABLE $EXCLUDE_TABLE $COMPRESSION $PG_BACKUP_EXTRA_OPTS 2> dump_error.log | $ENCRYPTION | \
       aws --endpoint-url $S3_DESTINATION_HOST s3 cp - s3://$S3_DESTINATION_BUCKET/postgres-$DATE/$FILE.sql
   else
     PGPASSWORD=$POSTGRES_PASSWD pg_dump -h $POSTGRES_HOST -p $POSTGRES_PORT -U $POSTGRES_USER \
-      -d $POSTGRES_DATABASE $FILTER_TABLE $EXCLUDE_TABLE $COMPRESSION 2> dump_error.log | \
+      -d $POSTGRES_DATABASE $FILTER_TABLE $EXCLUDE_TABLE $COMPRESSION $PG_BACKUP_EXTRA_OPTS 2> dump_error.log | \
       aws --endpoint-url $S3_DESTINATION_HOST s3 cp - s3://$S3_DESTINATION_BUCKET/postgres-$DATE/$FILE.sql
   fi
 
@@ -267,7 +267,6 @@ function backupAllPostgresToBucket() {
 
   if [ "$ENCRYPTION_ENABLE" = "true" ]; then
     echo "Enabling encryption"
-
     ENCRYPTION="openssl aes-256-cbc -pbkdf2 -iter 100000 -kfile $ENCRYPTION_FILE"
   else
     echo "Disabling encryption"
@@ -275,10 +274,10 @@ function backupAllPostgresToBucket() {
   fi
 
   if [ "$ENCRYPTION_ENABLE" = "true" ]; then
-    PGPASSWORD=$POSTGRES_PASSWD pg_dumpall -h $POSTGRES_HOST -p $POSTGRES_PORT -U $POSTGRES_USER --database=$POSTGRES_DATABASE 2> dump_error.log \
+    PGPASSWORD=$POSTGRES_PASSWD pg_dumpall -h $POSTGRES_HOST -p $POSTGRES_PORT -U $POSTGRES_USER --database=$POSTGRES_DATABASE $PG_BACKUP_EXTRA_OPTS 2> dump_error.log \
       | $ENCRYPTION | aws --endpoint-url $S3_DESTINATION_HOST s3 cp - s3://$S3_DESTINATION_BUCKET/postgres-$DATE/$FILE.sql
   else
-    PGPASSWORD=$POSTGRES_PASSWD pg_dumpall -h $POSTGRES_HOST -p $POSTGRES_PORT -U $POSTGRES_USER --database=$POSTGRES_DATABASE 2> dump_error.log \
+    PGPASSWORD=$POSTGRES_PASSWD pg_dumpall -h $POSTGRES_HOST -p $POSTGRES_PORT -U $POSTGRES_USER --database=$POSTGRES_DATABASE $PG_BACKUP_EXTRA_OPTS 2> dump_error.log \
       | aws --endpoint-url $S3_DESTINATION_HOST s3 cp - s3://$S3_DESTINATION_BUCKET/postgres-$DATE/$FILE.sql
   fi
 
