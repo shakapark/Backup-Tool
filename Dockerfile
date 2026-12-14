@@ -84,7 +84,6 @@ RUN apk --update --no-cache add aws-cli \
                         mariadb-client \
                         postgresql18-client \
                         postgresql17-client \
-                        postgresql16-client \
                         # python3 \
                         # py3-pip \
                         openssl
